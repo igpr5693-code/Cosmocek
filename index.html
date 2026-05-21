@@ -6,7 +6,7 @@
     <title>CosmoCheck — Честный сканер косметики</title>
 
     <!-- PWA-манифест -->
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CosmoCheck%22%2C%22short_name%22%3A%22CosmoCheck%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0d0d%22%2C%22theme_color%22%3A%22%236c5ce7%22%7D">
+    <link rel="manifest" href="manifest.json">
 
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -42,7 +42,6 @@
             padding: 16px;
         }
 
-        /* Телефон */
         .phone {
             width: 100%;
             max-width: 390px;
@@ -56,7 +55,6 @@
             flex-direction: column;
         }
 
-        /* Статус-бар */
         .status-bar {
             padding: 14px 24px 8px;
             display: flex;
@@ -67,7 +65,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Заголовок */
         .header {
             padding: 8px 20px 16px;
             text-align: center;
@@ -88,7 +85,6 @@
             margin-top: 2px;
         }
 
-        /* Контейнер экранов */
         .screens {
             flex: 1;
             position: relative;
@@ -107,7 +103,6 @@
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
         }
 
-        /* Экран сканера */
         #screen-scanner {
             transform: translateX(0);
             opacity: 1;
@@ -118,7 +113,6 @@
             pointer-events: none;
         }
 
-        /* Экран результата */
         #screen-result {
             transform: translateX(120%);
             opacity: 0;
@@ -131,7 +125,6 @@
             pointer-events: auto;
         }
 
-        /* Экран камеры */
         #screen-camera {
             transform: translateX(120%);
             opacity: 0;
@@ -145,7 +138,6 @@
             pointer-events: auto;
         }
 
-        /* Область сканера */
         .scanner-area {
             flex: 1;
             background: #0a0a0a;
@@ -191,7 +183,6 @@
             padding: 0 20px;
         }
 
-        /* Баннер с интеграцией */
         .integration-banner {
             background: linear-gradient(135deg, #1a1a2e, #1a1a3e);
             border-radius: 16px;
@@ -215,7 +206,6 @@
             color: #fff;
         }
 
-        /* Кнопки демо */
         .demo-buttons {
             display: flex;
             gap: 10px;
@@ -250,7 +240,6 @@
             border: 1px solid var(--yellow);
         }
 
-        /* Камера */
         .camera-container {
             width: 100%;
             height: 100%;
@@ -335,7 +324,6 @@
             opacity: 0;
         }
 
-        /* Кнопка назад */
         .back-btn {
             background: none;
             border: none;
@@ -351,7 +339,6 @@
             gap: 6px;
         }
 
-        /* Карточка продукта */
         .product-card {
             background: #1e1e1e;
             border-radius: var(--radius);
@@ -386,7 +373,6 @@
             color: var(--text-secondary);
         }
 
-        /* Индекс честности */
         .honesty-meter {
             background: #252525;
             border-radius: 16px;
@@ -419,7 +405,6 @@
             margin-top: 8px;
         }
 
-        /* Ингредиенты */
         .ingredients-list {
             background: #1e1e1e;
             border-radius: var(--radius);
@@ -492,7 +477,6 @@
             color: var(--yellow);
         }
 
-        /* Аналоги */
         .analogs {
             background: #1e1e1e;
             border-radius: var(--radius);
@@ -520,7 +504,6 @@
             margin-left: 6px;
         }
 
-        /* Инсайт */
         .insight-box {
             background: #1e1e1e;
             border-radius: 20px;
@@ -533,12 +516,10 @@
             color: #aaa;
         }
 
-        /* Скрытый инпут */
         #file-input {
             display: none;
         }
 
-        /* Тост */
         .toast {
             position: absolute;
             bottom: 30px;
@@ -563,21 +544,17 @@
 <body>
 
     <div class="phone" id="app">
-        <!-- Статус-бар -->
         <div class="status-bar">
             <span>9:41</span>
             <span>📶 🔋 85%</span>
         </div>
 
-        <!-- Заголовок -->
         <div class="header">
             <h1>CosmoCheck</h1>
             <div class="subtitle">Честный сканер косметики</div>
         </div>
 
-        <!-- Экраны -->
         <div class="screens">
-            <!-- ЭКРАН 1: СКАНЕР -->
             <div class="screen" id="screen-scanner">
                 <div class="integration-banner">
                     <span class="banner-icon">📲</span>
@@ -604,7 +581,6 @@
                 <input type="file" id="file-input" accept="image/*">
             </div>
 
-            <!-- ЭКРАН 2: КАМЕРА -->
             <div class="screen" id="screen-camera">
                 <div class="camera-container">
                     <video id="camera-feed" autoplay playsinline></video>
@@ -623,19 +599,16 @@
                 </div>
             </div>
 
-            <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
             <div class="screen" id="screen-result">
                 <button class="back-btn" id="back-btn">← Назад к сканеру</button>
                 <div id="result-content"></div>
             </div>
         </div>
 
-        <!-- Тост -->
         <div class="toast" id="toast"></div>
     </div>
 
     <script>
-        // --- БАЗА ДАННЫХ ПРОДУКТОВ ---
         const products = {
             good: {
                 name: 'Увлажняющий крем с ниацинамидом',
@@ -663,4 +636,20 @@
                 name: 'Антивозрастная сыворотка',
                 brand: 'Luxe Paris',
                 emoji: '🤔',
-   
+                score: 41,
+                verdict: 'Маркетинговая уловка',
+                verdictColor: '#f39c12',
+                ingredients: [
+                    { name: 'Aqua (Вода)', type: 'base', tag: 'База' },
+                    { name: 'Dimethicone', type: 'base', tag: 'Силикон' },
+                    { name: 'Glycerin', type: 'base', tag: 'База' },
+                    { name: 'Alcohol Denat.', type: 'irritant', tag: 'Раздражитель' },
+                    { name: 'Parfum', type: 'irritant', tag: 'Отдушка' },
+                    { name: 'Retinyl Palmitate', type: 'marketing', tag: 'Ретинол (следы)' },
+                    { name: 'Collagen', type: 'marketing', tag: 'Коллаген (следы)' }
+                ],
+                analogs: [
+                    { name: 'Сыворотка с ретинолом 0.5%', price: '650 ₽', oldPrice: '' },
+                    { name: 'Бюджетный аналог', price: '420 ₽', oldPrice: '3 200 ₽' }
+                ],
+                insight: 'Ретинол и коллаген в конце спи
