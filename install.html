@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Установить CosmoCheck</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0d0d0d;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 350px;
+        }
+        h1 {
+            background: linear-gradient(135deg, #a78bfa, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+        }
+        .icon {
+            font-size: 64px;
+            margin: 20px 0;
+        }
+        button {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 10px;
+            width: 100%;
+        }
+        button:active {
+            background: #5a4bd1;
+        }
+        .hint {
+            color: #888;
+            font-size: 13px;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>CosmoCheck</h1>
+        <div class="icon">🔬</div>
+        <p>Честный сканер косметики</p>
+        <button onclick="install()">📲 Установить приложение</button>
+        <p class="hint">После установки иконка появится на рабочем столе</p>
+    </div>
+
+    <script>
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function install() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        alert('✅ Приложение устанавливается!');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                // Запасной вариант
+                window.open('https://igpr5693-code.github.io/Cosmocek/', '_blank');
+                alert('📱 Откройте меню браузера (три точки) → "Установить приложение"');
+            }
+        }
+    </script>
+</body>
+</html>
